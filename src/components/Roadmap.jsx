@@ -27,7 +27,8 @@ const milestones = [
   {
     years: "2003",
     description: "Introduced Rings & Tango.",
-    image: '/product-funnz/Rings Mocktail.webp',
+    image: '/fun-oz.png',
+    image2: '/fun-oz1.png',
     blobClass: 'bg-brand-blue/20 group-hover/roadmap:bg-brand-blue/40',
     textGradient: 'from-brand-blue to-brand-navy',
     iconColor: 'text-brand-blue',
@@ -38,7 +39,7 @@ const milestones = [
   {
     years: "2013",
     description: "Introduced chips.",
-    image: '/product-chips/Chips.webp',
+    image: '/old_saltChips.png',
     blobClass: 'bg-green-500/20 group-hover/roadmap:bg-green-500/40',
     textGradient: 'from-green-600 to-brand-yellow',
     iconColor: 'text-green-600',
@@ -49,7 +50,7 @@ const milestones = [
   {
     years: "2019",
     description: "Acquired by JKO.",
-    isJko: true,
+    image: '/jk logo.png',
     blobClass: 'bg-purple-500/20 group-hover/roadmap:bg-purple-500/40',
     textGradient: 'from-purple-600 to-brand-navy',
     iconColor: 'text-purple-600',
@@ -59,7 +60,7 @@ const milestones = [
   },
   {
     years: "2020",
-    description: "Set up a Plant in Ghaziabad & Revamp the brand (add Masala, Chatpata, Tango).",
+    description: "Set up a Plant in Ghaziabad & Revamp the brand.",
     icon: Sparkles,
     blobClass: 'bg-brand-yellow/20 group-hover/roadmap:bg-brand-yellow/40',
     textGradient: 'from-brand-yellow to-brand-orange',
@@ -71,7 +72,7 @@ const milestones = [
   {
     years: "2021",
     description: "Launched most loved flavour Mocktail.",
-    icon: Heart,
+    image:'Rings Pack Rs. 5 (Mocktail).png',
     blobClass: 'bg-pink-500/20 group-hover/roadmap:bg-pink-500/40',
     textGradient: 'from-pink-600 to-red-500',
     iconColor: 'text-pink-600',
@@ -210,14 +211,22 @@ const Roadmap = () => {
                     className="relative z-10 flex items-center justify-center"
                   >
                     {milestone.image ? (
-                      <div className="w-16 h-16 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md transform transition-transform duration-500 hover:scale-110 transform-gpu hover:rotate-3 drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)] overflow-hidden p-1 bg-white">
-                        <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain"  loading="lazy" decoding="async" />
-                      </div>
-                    ) : milestone.isJko ? (
-                      <div className="w-20 h-20 rounded-2xl bg-white border-2 border-brand-beige-dark flex flex-col items-center justify-center shadow-md transform transition-transform duration-500 hover:scale-110 transform-gpu hover:-rotate-2 overflow-hidden drop-shadow-[0_8px_16px_rgba(0,0,0,0.1)]">
-                        <div className="h-1/2 w-full flex items-center justify-center text-[9px] font-black text-brand-navy tracking-widest pt-2">ACQUIRED</div>
-                        <div className="h-1/2 w-full flex items-center justify-center text-xl font-black text-white bg-brand-navy">JKO</div>
-                      </div>
+                      milestone.image2 ? (
+                        <div className="relative w-20 h-20 flex items-center justify-center group/node">
+                          {/* First Image */}
+                          <div className="absolute w-14 h-14 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md transform -translate-x-3 -rotate-6 transition-all duration-500 group-hover/node:scale-105 group-hover/node:-rotate-12 group-hover/node:-translate-x-6 transform-gpu drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)] overflow-hidden p-1 z-10 bg-white">
+                            <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                          </div>
+                          {/* Second Image (Tangy Tomato at the side) */}
+                          <div className="absolute w-14 h-14 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md transform translate-x-3 rotate-6 transition-all duration-500 group-hover/node:scale-110 group-hover/node:rotate-12 group-hover/node:translate-x-6 transform-gpu drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)] overflow-hidden p-1 z-20 bg-white">
+                            <img src={milestone.image2} alt={`${milestone.years} Tangy Tomato`} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="w-16 h-16 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md transform transition-transform duration-500 hover:scale-110 transform-gpu hover:rotate-3 drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)] overflow-hidden p-1 bg-white">
+                          <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain"  loading="lazy" decoding="async" />
+                        </div>
+                      )
                     ) : milestone.isBigIcon ? (
                       <div className="w-24 h-24 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-lg transform transition-transform duration-500 hover:scale-110 transform-gpu drop-shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
                         <milestone.icon className={`w-12 h-12 ${milestone.iconColor}`} strokeWidth={1.5} />
@@ -309,14 +318,20 @@ const Roadmap = () => {
                   {/* Icon Node */}
                   <div className="relative z-10">
                     {milestone.image ? (
-                      <div className="w-14 h-14 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md overflow-hidden p-1">
-                        <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain"  loading="lazy" decoding="async" />
-                      </div>
-                    ) : milestone.isJko ? (
-                      <div className="w-18 h-18 rounded-2xl bg-white border-2 border-brand-beige-dark flex flex-col items-center justify-center shadow-md overflow-hidden">
-                        <div className="h-1/2 w-full flex items-center justify-center text-[8px] font-black text-brand-navy pt-2">ACQUIRED</div>
-                        <div className="h-1/2 w-full flex items-center justify-center text-base font-black text-white bg-brand-navy">JKO</div>
-                      </div>
+                      milestone.image2 ? (
+                        <div className="relative w-18 h-18 flex items-center justify-center group/node">
+                          <div className="absolute w-12 h-12 rounded-xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md transform -translate-x-2.5 -rotate-6 transition-all duration-500 group-hover/node:scale-105 group-hover/node:-rotate-12 group-hover/node:-translate-x-5 overflow-hidden p-1 z-10 bg-white">
+                            <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                          </div>
+                          <div className="absolute w-12 h-12 rounded-xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md transform translate-x-2.5 rotate-6 transition-all duration-500 group-hover/node:scale-110 group-hover/node:rotate-12 group-hover/node:translate-x-5 overflow-hidden p-1 z-20 bg-white">
+                            <img src={milestone.image2} alt={`${milestone.years} Tangy Tomato`} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="w-14 h-14 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-md overflow-hidden p-1">
+                          <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain"  loading="lazy" decoding="async" />
+                        </div>
+                      )
                     ) : milestone.isBigIcon ? (
                       <div className="w-20 h-20 rounded-2xl bg-white border-2 border-brand-beige-dark flex items-center justify-center shadow-lg">
                         <milestone.icon className={`w-10 h-10 ${milestone.iconColor}`} strokeWidth={1.5} />
@@ -403,14 +418,20 @@ const Roadmap = () => {
                   {/* Icon Node */}
                   <div className="relative z-10">
                     {milestone.image ? (
-                      <div className="w-12 h-12 rounded-xl bg-white border border-brand-beige-dark flex items-center justify-center shadow-md overflow-hidden p-1">
-                        <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain"  loading="lazy" decoding="async" />
-                      </div>
-                    ) : milestone.isJko ? (
-                      <div className="w-14 h-14 rounded-xl bg-white border border-brand-beige-dark flex flex-col items-center justify-center shadow-md overflow-hidden">
-                        <div className="h-1/2 w-full flex items-center justify-center text-[7px] font-black text-brand-navy pt-2">ACQUIRED</div>
-                        <div className="h-1/2 w-full flex items-center justify-center text-xs font-black text-white bg-brand-navy">JKO</div>
-                      </div>
+                      milestone.image2 ? (
+                        <div className="relative w-16 h-16 flex items-center justify-center group/node">
+                          <div className="absolute w-10 h-10 rounded-lg bg-white border border-brand-beige-dark flex items-center justify-center shadow-md transform -translate-x-2 -rotate-6 transition-all duration-500 group-hover/node:scale-105 group-hover/node:-rotate-12 group-hover/node:-translate-x-4 overflow-hidden p-1 z-10 bg-white">
+                            <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                          </div>
+                          <div className="absolute w-10 h-10 rounded-lg bg-white border border-brand-beige-dark flex items-center justify-center shadow-md transform translate-x-2 rotate-6 transition-all duration-500 group-hover/node:scale-110 group-hover/node:rotate-12 group-hover/node:translate-x-4 overflow-hidden p-1 z-20 bg-white">
+                            <img src={milestone.image2} alt={`${milestone.years} Tangy Tomato`} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="w-12 h-12 rounded-xl bg-white border border-brand-beige-dark flex items-center justify-center shadow-md overflow-hidden p-1">
+                          <img src={milestone.image} alt={milestone.years} className="w-full h-full object-contain"  loading="lazy" decoding="async" />
+                        </div>
+                      )
                     ) : milestone.isBigIcon ? (
                       <div className="w-18 h-18 rounded-xl bg-white border border-brand-beige-dark flex items-center justify-center shadow-md">
                         <milestone.icon className={`w-9 h-9 ${milestone.iconColor}`} strokeWidth={1.5} />
@@ -428,7 +449,7 @@ const Roadmap = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3 }}
-                    className="absolute left-14 w-[235px] bg-white border border-brand-beige-dark shadow-sm p-2.5 rounded-xl text-left flex flex-col items-start"
+                    className="absolute left-11 sm:left-14 w-[calc(100vw-100px)] max-w-[235px] bg-white border border-brand-beige-dark shadow-sm p-2.5 rounded-xl text-left flex flex-col items-start"
                   >
                     <h3 className={`text-base font-display font-black uppercase text-transparent bg-clip-text bg-gradient-to-r ${milestone.textGradient} mb-0.5`}>
                       {milestone.years}

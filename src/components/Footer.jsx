@@ -22,37 +22,82 @@ const FacebookIcon = () => (
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-brand-beige-dark py-8 px-6 md:px-12 lg:px-16 xl:px-24 relative overflow-hidden text-brand-navy">
-      <div className="w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-8 z-10 relative">
+    <footer className="w-full bg-brand-beige-dark py-10 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 relative z-20 overflow-hidden text-brand-navy border-t border-brand-beige-dark">
+      
+      {/* Top Section: 3 Header Columns */}
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 mb-10">
         
-        {/* Left Side: Links */}
-        <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 font-semibold text-sm">
-          <Link to="/about" className="hover:text-brand-orange transition-colors">About</Link>
-          <Link to="/terms" className="hover:text-brand-orange transition-colors">Terms</Link>
-          <Link to="/privacy" className="hover:text-brand-orange transition-colors">Privacy</Link>
-          <Link to="/faq" className="hover:text-brand-orange transition-colors">FAQ</Link>
-          <Link to="/blog" className="hover:text-brand-orange transition-colors">Blog</Link>
-          <Link to="/contact" className="hover:text-brand-orange transition-colors">Contact</Link>
-          <Link to="/support" className="hover:text-brand-orange transition-colors">Support</Link>
+        {/* Column 1: ABOUT US */}
+        <div className="flex flex-col items-start space-y-3">
+          <div className="w-full pb-2 border-b border-gray-300/80">
+            <h4 className="text-red-500 font-extrabold uppercase text-xs sm:text-sm tracking-wider">
+              ABOUT US
+            </h4>
+          </div>
+          <div className="flex flex-col space-y-2 font-bold text-xs sm:text-sm text-brand-navy">
+            <Link to="/about" className="hover:text-brand-orange transition-colors">About Us</Link>
+            <Link to="/careers" className="hover:text-brand-orange transition-colors">Careers</Link>
+            <Link to="/contact" className="hover:text-brand-orange transition-colors">Contact</Link>
+          </div>
+          <div className="pt-2">
+            <img
+              src="/jk logo.png"
+              alt="JK Logo"
+              className="h-10 sm:h-12 w-auto object-contain drop-shadow-sm"
+              loading="lazy"
+            />
+          </div>
         </div>
 
-        {/* Right Side: Socials, Q-Shops, Copyright */}
-        <div className="flex flex-col items-center md:items-end gap-6 md:gap-4">
-          <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6">
-            <div className="flex items-center gap-3">
-              <a href="#" className="p-2 bg-white rounded-full hover:bg-brand-orange hover:text-white transition-colors shadow-sm"><InstagramIcon /></a>
-              <a href="#" className="p-2 bg-white rounded-full hover:bg-brand-orange hover:text-white transition-colors shadow-sm"><TwitterIcon /></a>
-              <a href="#" className="p-2 bg-white rounded-full hover:bg-brand-orange hover:text-white transition-colors shadow-sm"><FacebookIcon /></a>
-            </div>
-            <div className="flex items-center gap-2 text-xs font-bold bg-white px-3 py-1.5 rounded-full shadow-sm">
-              <span className="text-brand-navy/60">Q-Shops:</span>
-              <span>Instamart</span> • <span>Zepto</span> • <span>Blinkit</span>
-            </div>
+        {/* Column 2: PRODUCT RANGE */}
+        <div className="flex flex-col items-start space-y-3">
+          <div className="w-full pb-2 border-b border-gray-300/80">
+            <h4 className="text-red-500 font-extrabold uppercase text-xs sm:text-sm tracking-wider">
+              PRODUCT RANGE
+            </h4>
           </div>
-          
-          <div className="text-xs font-medium text-brand-navy/60 flex gap-4">
-            <span>&copy; {new Date().getFullYear()} funflips. All rights reserved.</span>
+          <div className="flex flex-col space-y-2 font-bold text-xs sm:text-sm text-brand-navy">
+            <Link to="/products/puffs" className="hover:text-brand-orange transition-colors">Puffs</Link>
+            <Link to="/products/exotic-puffs" className="hover:text-brand-orange transition-colors">Exotic Puffs</Link>
+            <Link to="/products/chips" className="hover:text-brand-orange transition-colors">Chips</Link>
+            <Link to="/products/funnz" className="hover:text-brand-orange transition-colors">Funnz</Link>
+            <Link to="/products/six" className="hover:text-brand-orange transition-colors">Stix</Link>
           </div>
+        </div>
+
+        {/* Column 3: MEDIA */}
+        <div className="flex flex-col items-start space-y-3">
+          <div className="w-full pb-2 border-b border-gray-300/80">
+            <h4 className="text-red-500 font-extrabold uppercase text-xs sm:text-sm tracking-wider">
+              MEDIA
+            </h4>
+          </div>
+          <div className="flex flex-col space-y-2 font-bold text-xs sm:text-sm text-brand-navy">
+            <Link to="/whats-new" className="hover:text-brand-orange transition-colors">What's New</Link>
+            <Link to="/q-commerce" className="hover:text-brand-orange transition-colors">Q-Commerce</Link>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Bottom Section: Socials, Q-Shops & Copyright */}
+      <div className="pt-6 border-t border-gray-300/60 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6">
+          <div className="flex items-center gap-3">
+            <a href="https://www.instagram.com/funflipsofficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 bg-white rounded-full hover:bg-brand-orange hover:text-white transition-colors shadow-sm"><InstagramIcon /></a>
+            <a href="https://x.com/funflips_?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="p-2 bg-white rounded-full hover:bg-brand-orange hover:text-white transition-colors shadow-sm"><TwitterIcon /></a>
+            <a href="https://www.facebook.com/p/Fun-Flips-100069897894406/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 bg-white rounded-full hover:bg-brand-orange hover:text-white transition-colors shadow-sm"><FacebookIcon /></a>
+          </div>
+          <div className="flex items-center gap-2 text-xs font-bold bg-white px-3 py-1.5 rounded-full shadow-sm">
+            <span className="text-brand-navy/60">Q-Shops:</span>
+            <span>Instamart</span> • <span>Zepto</span> • <span>Blinkit</span>
+          </div>
+        </div>
+
+        <div className="text-xs font-semibold text-brand-navy/70 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center sm:text-right">
+          <span>&copy; {new Date().getFullYear()} funflips. All rights reserved.</span>
+          <span className="hidden sm:inline">•</span>
+          <span className="text-brand-orange font-bold">Developed by Adivya Chaturvedi</span>
         </div>
       </div>
 

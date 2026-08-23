@@ -3,12 +3,12 @@ import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 
 const products = [
-  { id: 1, name: "Cheezy Pizza", img: "/product-exotic/Cheeesy.webp" },
-  { id: 2, name: "Hot n Saucy",  img: "/product-exotic/Hot n Saucy.webp" },
-  { id: 3, name: "Ghost Puffs", img: "/product-exotic/puff_Ghost.webp" },
-  { id: 4, name: "Khatta Meetha",  img: "/product-puffs/Khatta Meetha.webp" },
-  { id: 5, name: "Rings Mocktail Masala",  img: "/product-funnz/Rings Mocktail.webp" },
-  { id: 6, name: "Salted Chips", img: "/product-chips/Chips.webp" }
+  { id: 1, name: "Cheezy Pizza", img: "/product-exotic/Cheeesy.png" },
+  { id: 2, name: "Hot n Saucy",  img: "/product-exotic/Hot n Saucy.png" },
+  { id: 3, name: "Ghost Puffs", img: "/product-exotic/puff_Ghost.png" },
+  { id: 4, name: "Khatta Meetha",  img: "/product-puffs/Khatta Meetha.png" },
+  { id: 5, name: "Rings Mocktail Masala",  img: "/product-funnz/Rings Mocktail.png" },
+  { id: 6, name: "Salted Chips", img: "/product-chips/Chips.png" }
 ];
 
 const ProductCarousel = () => {
@@ -17,23 +17,24 @@ const ProductCarousel = () => {
       {/* Decorative background blob */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-orange/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-      <div className="w-full px-6 md:px-12 lg:px-16 xl:px-24 relative z-10">
+      <div className="w-full px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 relative z-10">
         <div className="flex justify-between items-end mb-6">
           <div>
-            <h2 className="text-3xl md:text-4xl font-display font-black uppercase tracking-wider text-brand-navy-dark animate-pulse-slow">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-black uppercase tracking-wider text-brand-navy-dark animate-pulse-slow">
               Trending Bites
             </h2>
-            <div className="w-20 h-1.5 bg-brand-orange mt-2.5 rounded-full"></div>
+            <div className="w-20 h-1.5 bg-brand-orange mt-2 rounded-full"></div>
           </div>
         </div>
 
         <Swiper
           modules={[Autoplay]}
-          spaceBetween={30}
-          slidesPerView={1.5}
+          spaceBetween={16}
+          slidesPerView={1.25}
           breakpoints={{
-            640: { slidesPerView: 2.5 },
-            1024: { slidesPerView: 4 },
+            480: { slidesPerView: 1.8, spaceBetween: 20 },
+            640: { slidesPerView: 2.5, spaceBetween: 24 },
+            1024: { slidesPerView: 4, spaceBetween: 30 },
           }}
           autoplay={{ delay: 3000, disableOnInteraction: false }}
           loop

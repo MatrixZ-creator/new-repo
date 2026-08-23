@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Heart, ShieldCheck } from 'lucide-react';
 
 const About = () => {
   // Fade-in animation variants for staggered loading
@@ -21,6 +21,62 @@ const About = () => {
       transition: { duration: 0.5, ease: 'easeOut' },
     },
   };
+
+  // Leadership team details (4 leadership slots)
+  const leaders = [
+    {
+      name: "Shri Vivek Kataria",
+      title: "Vice President & Business Head",
+      image: "/vicePresident.webp",
+      accentColor: "#fce000",
+    },
+    {
+      name: "Shri Vikram Kumar",
+      title: "Manager",
+      image: "",
+      accentColor: "#fce000",
+    },
+    {
+      name: "Shri Amit Gupta",
+      title: "Chief Financial Officer",
+      image: "",
+      accentColor: "#fce000",
+    },
+    {
+      name: "Shri Gopal Sharma",
+      title: "Company Secretary",
+      image: "",
+      accentColor: "#fce000",
+    },
+  ];
+
+  // Board of Directors details (4 director slots)
+  const directors = [
+    {
+      name: "Shri Amar Singh Mehta",
+      title: "Director",
+      image: "",
+      accentColor: "#fce000",
+    },
+    {
+      name: "Shri Shailendra Chouksey",
+      title: "Director",
+      image: "",
+      accentColor: "#fce000",
+    },
+    {
+      name: "Shri Chaitanya Hari Singhania",
+      title: "Independent Director",
+      image: "",
+      accentColor: "#fce000",
+    },
+    {
+      name: "Shri Partha Biswas",
+      title: "Non-Executive Director",
+      image: "",
+      accentColor: "#fce000",
+    },
+  ];
 
   return (
     <div className="bg-brand-beige min-h-screen pb-12 font-sans overflow-hidden relative">
@@ -60,142 +116,79 @@ const About = () => {
         initial="hidden"
         animate="visible"
       >
-        {/* Premium visual Hero Banner using aboutus_hero.jpeg */}
+        {/* Dark Purple Who We Are Section */}
         <motion.div
           variants={itemVariants}
-          className="relative w-full overflow-hidden mb-12 min-h-[350px] md:min-h-[480px] flex items-center justify-center text-center p-6 md:p-12 shadow-lg group"
+          className="w-full pt-24 sm:pt-28 md:pt-32 pb-14 sm:pb-20 md:pb-24 px-4 sm:px-6 md:px-12 lg:px-16 mb-12 sm:mb-16 bg-gradient-to-br from-[#1b0833] via-[#2D0B5A] to-[#17052c] text-white relative overflow-hidden shadow-2xl border-b border-white/10"
         >
-          {/* Background Image */}
-          <div className="absolute inset-0 z-0">
-            <img
-              src="/.webp"
-              alt="About Us Hero"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
-              loading="lazy" decoding="async" />
-            {/* Dark overlay for text readability */}
-            <div className="absolute inset-0 bg-black/40"></div>
-          </div>
+          {/* Subtle background glow */}
+          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
 
-          {/* Decorative bottom/top gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent z-10"></div>
-
-          {/* Content overlay */}
-          <div className="relative z-20 max-w-3xl flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 bg-brand-yellow text-brand-navy-dark px-5 py-2 rounded-full font-extrabold text-sm uppercase tracking-widest mb-4 shadow-md animate-bounce-slow">
-              <Sparkles className="w-4 h-4 animate-spin-slow" />
-              <span>Since 1983 </span>
+          <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-8 lg:gap-14">
+            
+            {/* Left: Image */}
+            <div className="w-full lg:w-5/12 flex justify-center">
+              <div className="relative group overflow-hidden rounded-3xl border-3 border-brand-yellow/80 shadow-[0_0_25px_rgba(242,200,17,0.2)] transition-transform duration-500 hover:scale-[1.02] max-w-sm lg:max-w-md">
+                <img
+                  src="/who we are.jpeg"
+                  alt="Who We Are"
+                  className="w-full h-auto max-h-[360px] sm:max-h-[380px] object-cover rounded-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-display font-bold text-white tracking-wide mb-4 drop-shadow-md leading-tight">
-              Our Crunchy Story
-            </h1>
+            {/* Right: Content */}
+            <div className="w-full lg:w-7/12 flex flex-col items-center lg:items-start text-center lg:text-left">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-extrabold text-white tracking-wide uppercase mb-2 drop-shadow-md">
+                Who We Are
+              </h2>
+              <div className="w-14 h-1 bg-gradient-to-r from-brand-orange to-brand-yellow rounded-full mb-4"></div>
 
-            <p className="text-lg md:text-xl text-brand-beige font-semibold max-w-2xl mx-auto font-sans drop-shadow-sm leading-relaxed">
-              Crafting late-night cravings and lunchtime delights that kids and families love across Northern India!
-            </p>
+              <p className="text-base sm:text-lg text-white/95 font-sans font-normal leading-relaxed mb-4 drop-shadow-sm">
+                Fun Flips is a part of the <span className="text-brand-yellow font-bold">JK Organisation</span>, a diversified Indian conglomerate with a legacy of over 125 years of entrepreneurship and trust. Over this journey, the group has built strong businesses across sectors while keeping quality, integrity and long-term relationships at the core.
+              </p>
 
-            <div className="w-24 h-1.5 bg-brand-orange mt-6 rounded-full shadow-lg"></div>
+              <p className="text-base sm:text-lg text-white/80 font-sans font-normal leading-relaxed drop-shadow-sm">
+                Drawing from this heritage, Fun Flips blends bold flavours, light textures and reliable quality in every pack, creating snacks that fit every small hunger moment. From corn puffs and rings to fun new formats, the brand continues to innovate with vibrant designs and playful flavours, staying true to its promise of joyful, anytime snacking for all ages.
+              </p>
+            </div>
+
           </div>
         </motion.div>
 
-        {/* J.K. Organisation Brand Showcase Section */}
-        <motion.div
-          variants={itemVariants}
-          className="w-full relative overflow-hidden mb-16 shadow-lg"
-        >
-          {/* Top Blue Banner */}
-          <div className="bg-gradient-to-r from-brand-navy to-brand-navy-dark text-white py-12 px-6 md:py-16 md:px-12 text-center relative overflow-hidden">
-            {/* Textured background overlay */}
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
-
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-display font-extrabold max-w-5xl mx-auto uppercase leading-tight tracking-wider drop-shadow-md relative z-10">
-              The 125 Years Old J.K. Organisation is a reputed and diversified group with an annual turnover of $4 Billion, over 40,000 employees, more than 5,00,000 shareholders
-            </h2>
-
-            {/* Jagged paper tear divider at bottom */}
-            <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-[0] transform translate-y-1/2 z-10">
-              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" className="relative block w-full h-[24px] fill-white">
-                <path d="M0,0 L15,12 L35,6 L60,18 L85,4 L110,14 L135,5 L160,19 L185,8 L210,16 L235,4 L260,15 L285,6 L310,18 L335,8 L360,16 L385,5 L410,14 L435,4 L460,18 L485,6 L510,14 L535,4 L560,16 L585,8 L610,18 L635,5 L660,14 L685,4 L710,18 L735,6 L760,14 L785,5 L810,16 L835,8 L860,18 L885,5 L910,14 L935,4 L960,16 L985,8 L1000,0 L1000,100 L0,100 Z"></path>
-              </svg>
-            </div>
-          </div>
-
-          {/* White Logos Container */}
-          <div className="bg-white py-16 px-6 md:px-12 flex flex-col items-center justify-center border-y border-gray-100 shadow-inner">
-            <div className="max-w-7xl w-full flex flex-col gap-12">
-
-              {/* Top Row: JK Paper, JK Tyre, JK Lakshmi */}
-              <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0">
-                <div className="flex-1 flex justify-center items-center h-56 px-4">
-                  <img src="/About_usLogo/JKPaperLogo.webp" alt="JK Paper Ltd." className="max-h-48 md:max-h-60 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-                <div className="hidden md:block w-[1px] h-40 bg-gray-300"></div>
-                <div className="flex-1 flex justify-center items-center h-56 px-4">
-                  <img src="/About_usLogo/JKtypersLogo.webp" alt="JK Tyre" className="max-h-40 md:max-h-52 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-                <div className="hidden md:block w-[1px] h-40 bg-gray-300"></div>
-                <div className="flex-1 flex justify-center items-center h-56 px-4">
-                  <img src="/About_usLogo/JKLakshmiLogo.webp" alt="JK Lakshmi Cement" className="max-h-40 md:max-h-52 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-              </div>
-
-              {/* Middle Horizontal Divider */}
-              <div className="w-full flex justify-center py-6">
-                <div className="w-4/5 h-[1px] bg-gray-300"></div>
-              </div>
-
-              {/* Bottom Row: Fun Flips, Umang, JK Seeds, Fenner */}
-              <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0">
-                <div className="flex-1 flex justify-center items-center h-56 px-2">
-                  <img src="/About_usLogo/funflipLogo.webp" alt="Fun Flips" className="max-h-44 md:max-h-56 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-                <div className="hidden md:block w-[1px] h-40 bg-gray-300"></div>
-                <div className="flex-1 flex justify-center items-center h-56 px-2">
-                  <img src="/About_usLogo/UmangLogo.webp" alt="Umang Dairies" className="max-h-44 md:max-h-56 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-                <div className="hidden md:block w-[1px] h-40 bg-gray-300"></div>
-                <div className="flex-1 flex justify-center items-center h-56 px-2">
-                  <img src="/About_usLogo/JKseedsLogo.webp" alt="JK Seeds" className="max-h-40 md:max-h-52 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-                <div className="hidden md:block w-[1px] h-40 bg-gray-300"></div>
-                <div className="flex-1 flex justify-center items-center h-56 px-2">
-                  <img src="/About_usLogo/FennerLogo.webp" alt="JK Fenner" className="max-h-40 md:max-h-48 object-contain drop-shadow-sm" loading="lazy" decoding="async" />
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Content Container (horizontal margins/paddings applied here to keep content neat) */}
-        <div className="px-6 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto w-full">
+        {/* Vision & Mission Container */}
+        <div className="px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto w-full">
 
           {/* Vision Section */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col md:flex-row items-center gap-12 md:gap-16 py-12 md:py-16 border-b border-brand-beige-dark"
+            className="mb-12 md:mb-16 py-2 relative group select-none"
           >
-            {/* Text Container */}
-            <div className="flex-1 flex flex-col items-start text-left">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy relative pb-3">
-                Our Vision
-                <div className="absolute bottom-0 left-0 w-16 h-1.5 bg-red-600 rounded-full"></div>
-              </h2>
-              <h3 className="text-2xl md:text-3xl font-sans font-light text-gray-500 tracking-wide mt-4 mb-6 leading-tight">
-                Rising to the Top
-              </h3>
-              <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed font-sans">
-                We strive to become India's top snack destination, offering a wide range of innovative choices. Our unwavering commitment to excellence drives us to improve our operations constantly. We aim to be the undisputed champion in India's snack industry by expanding our presence and leading a snacking revolution.
-              </p>
-            </div>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10">
+              <div className="w-full md:w-7/12 text-center md:text-left">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-extrabold text-brand-orange tracking-wide mb-2">
+                  OUR VISION
+                </h2>
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-sans font-bold text-brand-navy-dark mb-3">
+                  Spreading Smiles Across Generations
+                </h3>
+                <div className="w-14 h-1 bg-brand-yellow mx-auto md:mx-0 rounded-full mb-4"></div>
+                <p className="text-base sm:text-lg font-sans font-normal text-gray-700 leading-relaxed max-w-xl">
+                  To deliver value to customers, be profitable, and drive leadership in core markets while expanding product portfolio and strengthening brand communication.
+                </p>
+              </div>
 
-            {/* Image Container (Rotated overlapping look) */}
-            <div className="flex-1 w-full max-w-md mx-auto aspect-square flex items-center justify-center p-6 relative">
-              {/* Red Backing Layer */}
-              <div className="absolute inset-4 bg-red-600 rounded-[2rem] transform -rotate-6 shadow-md"></div>
-              {/* White Frame containing Image */}
-              <div className="absolute inset-4 bg-white p-3 rounded-[2rem] shadow-xl transform rotate-3 border border-gray-100 overflow-hidden flex items-center justify-center">
-                <img src="/Vision.webp" alt="Our Vision" className="w-full h-full object-cover rounded-[1.5rem]" loading="lazy" decoding="async" />
+              <div className="w-full md:w-5/12 flex justify-center">
+                <img
+                  src="/Vision.webp"
+                  alt="Our Vision"
+                  className="w-full max-w-xs md:max-w-sm h-auto object-contain rounded-2xl drop-shadow-lg transform group-hover:scale-103 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </motion.div>
@@ -203,67 +196,199 @@ const About = () => {
           {/* Mission Section */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-16 py-16"
+            className="mb-12 md:mb-16 py-2 relative group select-none"
           >
-            {/* Text Container */}
-            <div className="flex-1 flex flex-col items-start text-left">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy relative pb-3">
-                Our Mission
-                <div className="absolute bottom-0 left-0 w-16 h-1.5 bg-brand-blue rounded-full"></div>
-              </h2>
-              <h3 className="text-2xl md:text-3xl font-sans font-light text-gray-500 tracking-wide mt-4 mb-6 leading-tight">
-                Quality & Affordability for the Masses
-              </h3>
-              <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed font-sans">
-                To reach the masses and provide them with best quality ready to eat Snacks at best and affordable prices. To achieve optimum production at factory by using innovative latest equipments.
-              </p>
-            </div>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10">
+              <div className="w-full md:w-5/12 flex justify-center">
+                <img
+                  src="/mission_hero.webp"
+                  alt="Our Mission"
+                  className="w-full max-w-xs md:max-w-sm h-auto object-contain rounded-2xl drop-shadow-lg transform group-hover:scale-103 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-            {/* Image Container (Rotated overlapping look - flipped rotation for balance) */}
-            <div className="flex-1 w-full max-w-md mx-auto aspect-square flex items-center justify-center p-6 relative">
-              {/* Blue Backing Layer */}
-              <div className="absolute inset-4 bg-brand-blue rounded-[2rem] transform rotate-6 shadow-md"></div>
-              {/* White Frame containing Image */}
-              <div className="absolute inset-4 bg-white p-3 rounded-[2rem] shadow-xl transform -rotate-3 border border-gray-100 overflow-hidden flex items-center justify-center">
-                <img src="/mission_hero.webp" alt="Our Mission" className="w-full h-full object-cover rounded-[1.5rem]" loading="lazy" decoding="async" />
+              <div className="w-full md:w-7/12 text-center md:text-left">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-extrabold text-brand-orange tracking-wide mb-2">
+                  OUR MISSION
+                </h2>
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-sans font-bold text-brand-navy-dark mb-3">
+                  Crafting Pure Delicious Joy
+                </h3>
+                <div className="w-14 h-1 bg-brand-orange mx-auto md:mx-0 rounded-full mb-4"></div>
+                <p className="text-base sm:text-lg font-sans font-normal text-gray-700 leading-relaxed max-w-xl">
+                  To reach the masses and provide them high-quality ready-to-eat snacks at affordable prices using modern, innovative processes and premium ingredients.
+                </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Leadership Section */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col items-center justify-center text-center py-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy relative pb-3 mb-16 inline-block">
-              Our Leadership
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1.5 bg-brand-yellow rounded-full"></div>
+        </div>
+
+        {/* FULL-WIDTH CORE VALUES SECTION - Complete width of display, warm brand yellow background (not blue), frameless (no box), non-bold text */}
+        <motion.div
+          variants={itemVariants}
+          className="w-full my-16 md:my-20 py-16 md:py-24 px-6 md:px-12 lg:px-20 bg-brand-yellow text-brand-navy-dark relative overflow-hidden shadow-sm"
+        >
+          {/* Ambient subtle background glows */}
+          <div className="absolute -top-12 -left-12 w-64 h-64 bg-white/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div className="max-w-7xl mx-auto text-center relative z-10">
+            <span className="text-brand-orange text-xs md:text-sm font-black uppercase tracking-widest block mb-2">
+              Guiding Principles
+            </span>
+            <h2 className="text-3xl md:text-5xl font-sans font-bold text-brand-navy-dark mb-14 tracking-wide">
+              Core Values
             </h2>
 
-            <div className="flex flex-col items-center group transform transition-transform duration-300 hover:-translate-y-2">
-              {/* Profile Image Container */}
-              <div className="relative w-56 h-56 md:w-64 md:h-64 mb-8">
-                {/* Yellow Crescent Backing */}
-                <div className="absolute -top-3 -right-3 md:-top-4 md:-right-4 w-full h-full bg-[#fce000] rounded-full transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105 transform-gpu"></div>
-
-                {/* Profile Image */}
-                <div className="w-full h-full relative z-10 rounded-full overflow-hidden shadow-xl border-[6px] border-white">
-                  <img
-                    src="/vicePresident.webp"
-                    alt="Vivek Kataria"
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy" decoding="async" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-14 text-center">
+              
+              {/* Value 1: Integrity */}
+              <div className="flex flex-col items-center">
+                <div className="w-14 h-14 rounded-full bg-white/40 border border-white/60 flex items-center justify-center mb-5 text-brand-navy-dark shadow-sm">
+                  <ShieldCheck className="w-7 h-7 text-brand-orange" />
                 </div>
+                <h3 className="text-2xl md:text-3xl font-sans font-semibold text-brand-navy-dark mb-3">
+                  Integrity
+                </h3>
+                <p className="text-base md:text-lg font-sans font-normal text-brand-navy-dark/90 leading-relaxed max-w-xs">
+                  Honesty, fairness, openness & trust.
+                </p>
               </div>
 
-              {/* Name and Title */}
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 font-display mb-2">
-                Vivek Kataria
-              </h3>
-              <div className="w-16 h-[2px] bg-black mb-4"></div>
-              <p className="text-xs md:text-sm text-gray-700 tracking-widest uppercase font-medium font-sans">
-                Vice President & Business Head
+              {/* Value 2: Excellence */}
+              <div className="flex flex-col items-center">
+                <div className="w-14 h-14 rounded-full bg-white/40 border border-white/60 flex items-center justify-center mb-5 text-brand-navy-dark shadow-sm">
+                  <Sparkles className="w-7 h-7 text-brand-orange" />
+                </div>
+                <h3 className="text-2xl md:text-3xl font-sans font-semibold text-brand-navy-dark mb-3">
+                  Excellence
+                </h3>
+                <p className="text-base md:text-lg font-sans font-normal text-brand-navy-dark/90 leading-relaxed max-w-xs">
+                  Continuous improvement & high standards.
+                </p>
+              </div>
+
+              {/* Value 3: People */}
+              <div className="flex flex-col items-center">
+                <div className="w-14 h-14 rounded-full bg-white/40 border border-white/60 flex items-center justify-center mb-5 text-brand-navy-dark shadow-sm">
+                  <Heart className="w-7 h-7 text-brand-orange" />
+                </div>
+                <h3 className="text-2xl md:text-3xl font-sans font-semibold text-brand-navy-dark mb-3">
+                  People
+                </h3>
+                <p className="text-base md:text-lg font-sans font-normal text-brand-navy-dark/90 leading-relaxed max-w-xs">
+                  Caring for people and building strong teams.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </motion.div>
+
+        {/* World-Class Manufacturing Section */}
+        <motion.div
+          variants={itemVariants}
+          className="my-16 md:my-24 px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto w-full select-none"
+        >
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
+            
+            {/* Left: Content & Mnemonics */}
+            <div className="w-full lg:w-7/12 text-center lg:text-left">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-extrabold text-brand-orange tracking-wide mb-3">
+                Inside Our World-Class Manufacturing
+              </h2>
+              <div className="w-16 h-1.5 bg-brand-yellow mx-auto lg:mx-0 rounded-full mb-6"></div>
+
+              <p className="text-base sm:text-lg font-sans font-normal text-gray-700 leading-relaxed mb-8">
+                Fun Flips’ state-of-the-art manufacturing facility is built to deliver consistent quality at scale, with an installed capacity of 1,300 MT per month. Powered by 100% solar energy and backed by ISO-certified processes, the plant combines advanced technology with stringent quality checks to ensure every pack meets high standards of safety, taste, and freshness.
               </p>
+            </div>
+
+            {/* Right: Factory Image */}
+            <div className="w-full lg:w-5/12 flex justify-center">
+              <div className="relative group overflow-hidden rounded-3xl border-4 border-white shadow-xl max-w-md w-full">
+                <img
+                  src="/factory3.jpg"
+                  alt="Inside Our World-Class Manufacturing"
+                  className="w-full h-auto max-h-[380px] object-cover rounded-2xl transform group-hover:scale-103 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+          </div>
+        </motion.div>
+
+        {/* Leadership & Directors Container */}
+        <div className="px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto w-full">
+
+          {/* Board of Directors Section */}
+          <motion.div variants={itemVariants} className="mb-20">
+            <div className="text-center mb-12">
+              <span className="text-brand-orange text-xs font-black uppercase tracking-widest block mb-2">Governance & Excellence</span>
+              <h2 className="text-3xl md:text-5xl font-sans font-bold text-brand-navy-dark tracking-wide">
+                Board of Directors
+              </h2>
+              <div className="w-16 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+              {directors.map((director, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ y: -6 }}
+                  className="flex flex-col items-center text-center p-2 transition-all duration-300 group select-none"
+                >
+                  <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden mb-4 bg-white border-4 border-brand-orange/80 shadow-xl group-hover:scale-105 group-hover:border-brand-yellow transition-all duration-300 flex items-center justify-center relative">
+                    {director.image ? (
+                      <img src={director.image} alt={director.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-brand-navy font-sans font-bold text-2xl bg-brand-orange/20">
+                        JKO
+                      </div>
+                    )}
+                  </div>
+                  <h3 className="text-lg md:text-xl font-semibold font-sans text-brand-navy-dark mb-1">{director.name}</h3>
+                  <p className="text-xs md:text-sm font-medium text-gray-600">{director.title}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Leadership Team Section */}
+          <motion.div variants={itemVariants}>
+            <div className="text-center mb-12">
+              <span className="text-brand-orange text-xs font-black uppercase tracking-widest block mb-2">Guided by Visionaries</span>
+              <h2 className="text-3xl md:text-5xl font-sans font-bold text-brand-navy-dark tracking-wide">
+                Leadership Team
+              </h2>
+              <div className="w-16 h-1.5 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+              {leaders.map((leader, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ y: -6 }}
+                  className="flex flex-col items-center text-center p-2 transition-all duration-300 group select-none"
+                >
+                  <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden mb-4 bg-white border-4 border-brand-yellow/80 shadow-xl group-hover:scale-105 group-hover:border-brand-orange transition-all duration-300 flex items-center justify-center relative">
+                    {leader.image ? (
+                      <img src={leader.image} alt={leader.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-brand-navy font-sans font-bold text-3xl bg-brand-yellow/20">
+                        FF
+                      </div>
+                    )}
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-semibold font-sans text-brand-navy-dark mb-1">{leader.name}</h3>
+                  <p className="text-sm md:text-base font-semibold text-brand-orange">{leader.title}</p>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
 

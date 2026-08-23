@@ -60,17 +60,17 @@ const Existence = () => {
   return (
     <section className="relative w-full overflow-hidden bg-brand-beige border-t border-brand-beige-dark min-h-[500px] flex flex-col md:flex-row">
       
-      {/* Desktop Left Slanted Navy Background */}
+      {/* Desktop Left Slanted Purple Background */}
       <div 
-        className="absolute inset-y-0 left-0 w-[60%] bg-brand-navy z-0 hidden md:block" 
-        style={{ clipPath: 'polygon(0 0, 100% 0, 84% 100%, 0 100%)' }}
+        className="absolute inset-y-0 left-0 w-[55%] bg-purple-900 z-0 hidden md:block" 
+        style={{ clipPath: 'polygon(0 0, 100% 0, 85% 100%, 0 100%)' }}
       />
       
       {/* Decorative Golden/Orange Accent Lines for Desktop */}
       <div className="absolute inset-0 pointer-events-none hidden md:block z-0 overflow-hidden">
-        {/* Slanted gold line following the blue split */}
+        {/* Slanted gold line following the purple split */}
         <div 
-          className="absolute top-0 bottom-0 left-[60.2%] w-[4px] bg-gradient-to-b from-brand-yellow via-brand-orange to-transparent opacity-40"
+          className="absolute top-0 bottom-0 left-[55.2%] w-[4px] bg-gradient-to-b from-brand-yellow via-brand-orange to-transparent opacity-40"
           style={{ transform: 'skewX(-9.5deg)', transformOrigin: 'top' }}
         />
         
@@ -87,12 +87,12 @@ const Existence = () => {
       {/* Main Content Container */}
       <div className="relative z-10 w-full flex flex-col md:flex-row">
         
-        {/* Left Side: Navy Blue text container */}
-        <div className="relative w-full md:w-[55%] text-white px-6 pt-8 pb-14 md:pt-12 md:pb-12 md:pl-16 lg:pl-24 md:pr-10 flex flex-col justify-center">
+        {/* Left Side: Purple text container */}
+        <div className="relative w-full md:w-[50%] text-white px-4 sm:px-6 pt-8 pb-10 md:pt-12 md:pb-12 md:pl-12 lg:pl-20 md:pr-8 flex flex-col justify-center">
           
-          {/* Mobile Slanted Navy Background */}
+          {/* Mobile Slanted Purple Background */}
           <div 
-            className="absolute inset-0 bg-brand-navy md:hidden" 
+            className="absolute inset-0 bg-purple-900 md:hidden" 
             style={{ clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0 100%)', zIndex: -1 }}
           />
           
@@ -102,7 +102,7 @@ const Existence = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl md:text-4xl lg:text-[42px] font-display font-black uppercase leading-tight mb-8 tracking-wide">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-display font-black uppercase leading-tight mb-5 md:mb-6 tracking-wide">
               Fun FLIPS IS THE PIONEERS OF PUFFS IN INDIA, WITH A LEGACY OF MORE THAN <span className="text-brand-yellow">35 YEARS</span>
             </h2>
           </motion.div>
@@ -113,15 +113,15 @@ const Existence = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <ul className="space-y-6 text-white/95 text-base md:text-lg font-medium mb-10 md:mb-14 leading-relaxed max-w-xl">
-              <li className="flex items-start gap-4">
-                <span className="w-3 h-3 rounded-full bg-brand-yellow mt-1.5 flex-shrink-0 shadow-[0_0_8px_#F2C811]" />
+            <ul className="space-y-3.5 sm:space-y-4 text-white/95 text-sm sm:text-base font-medium mb-6 md:mb-8 leading-relaxed max-w-xl">
+              <li className="flex items-start gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-yellow mt-1.5 flex-shrink-0 shadow-[0_0_8px_#F2C811]" />
                 <span>
                   Brand Portfolio spans across <strong className="text-brand-yellow font-extrabold">Puffs</strong>, Corn Sticks – <strong className="text-white font-semibold">Fun Stix</strong>, Potato Chips – <strong className="text-white font-semibold">Fun Flips Chips</strong> and Frymes – <strong className="text-white font-semibold">Funnz</strong>
                 </span>
               </li>
-              <li className="flex items-start gap-4">
-                <span className="w-3 h-3 rounded-full bg-brand-yellow mt-1.5 flex-shrink-0 shadow-[0_0_8px_#F2C811]" />
+              <li className="flex items-start gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-yellow mt-1.5 flex-shrink-0 shadow-[0_0_8px_#F2C811]" />
                 <span>
                   Introduced new exotic range with 3 new flavours in the puff category – <strong className="text-brand-yellow font-extrabold">Cheesy Pizza</strong>, <strong className="text-brand-yellow font-extrabold">Hot n Saucy</strong> and <strong className="text-brand-yellow font-extrabold">Ghost Puffs</strong>
                 </span>
@@ -129,15 +129,15 @@ const Existence = () => {
             </ul>
           </motion.div>
 
-          {/* Yellow Overlapping Box */}
+          {/* Yellow Overlapping Box - Properly contained within left section */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="w-full md:w-[125%] lg:w-[130%] z-20"
+            className="w-full max-w-xl z-20"
           >
-            <div className="bg-brand-yellow text-brand-navy-dark font-sans font-extrabold text-sm md:text-base px-6 py-5 rounded-2xl shadow-[0_15px_30px_rgba(0,0,0,0.15)] border-l-8 border-brand-orange transform hover:scale-[1.02] transform-gpu transition-transform duration-300 leading-relaxed">
+            <div className="bg-brand-yellow text-purple-950 font-sans font-extrabold text-xs sm:text-sm md:text-base px-5 sm:px-6 py-4 rounded-2xl shadow-lg border-l-6 border-brand-orange transform hover:scale-[1.01] transform-gpu transition-transform duration-300 leading-relaxed">
               For more than <span className="text-brand-orange font-black">35 Years</span>, Fun Flips have been adding Fun in our Customer's Life and they gladly share their love towards Fun Flips
             </div>
           </motion.div>
@@ -145,64 +145,64 @@ const Existence = () => {
         </div>
 
         {/* Right Side: Cream background with photo frame and image slider */}
-        <div className="w-full md:w-[45%] bg-transparent px-6 py-8 md:py-12 md:pr-16 lg:pr-24 md:pl-12 flex items-center justify-center relative">
+        <div className="w-full md:w-[50%] bg-transparent px-4 sm:px-6 py-8 md:py-12 md:pr-12 lg:pr-20 md:pl-8 flex items-center justify-center relative">
           
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-full max-w-[350px] flex flex-col items-center"
+            className="w-full max-w-[320px] sm:max-w-[380px] md:max-w-[400px] flex flex-col items-center"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            {/* The Polaroid / Frame Container */}
-            <div className="relative w-full aspect-[4/5] bg-white p-3 pb-5 rounded-3xl shadow-[0_25px_50px_rgba(0,0,0,0.12)] border-2 border-brand-beige-dark/50 transform hover:-rotate-1 transition-transform duration-500 flex flex-col justify-between">
+            {/* The Polaroid / Frame Container with Fixed Dimensions */}
+            <div className="relative w-full bg-white p-3 pb-4 rounded-3xl shadow-[0_20px_45px_rgba(0,0,0,0.12)] border border-brand-beige-dark/80 flex flex-col items-center">
               
-              {/* Image Box */}
-              <div className="relative w-full flex-grow rounded-2xl overflow-hidden bg-brand-beige-dark flex items-center justify-center">
+              {/* Image Box - Increased Height so photo displays full height */}
+              <div className="relative w-full h-[360px] sm:h-[420px] md:h-[460px] rounded-2xl overflow-hidden bg-brand-beige-dark flex items-center justify-center flex-shrink-0">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeIndex}
                     src={images[activeIndex].src}
                     alt={images[activeIndex].alt}
-                    initial={{ opacity: 0, scale: 1.05 }}
+                    initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.5 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.4 }}
                     className="w-full h-full object-cover"
                   />
                 </AnimatePresence>
 
-                {/* Left Arrow (Visible on Hover / Touch) */}
+                {/* Left Arrow */}
                 <button
                   onClick={handlePrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-brand-navy hover:text-white text-brand-navy flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-purple-900 hover:text-white text-purple-900 flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
                 </button>
 
-                {/* Right Arrow (Visible on Hover / Touch) */}
+                {/* Right Arrow */}
                 <button
                   onClick={handleNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-brand-navy hover:text-white text-brand-navy flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-purple-900 hover:text-white text-purple-900 flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-5 h-5 stroke-[2.5]" />
                 </button>
               </div>
 
-              {/* Caption Area inside the White Frame */}
-              <div className="mt-4 px-2 min-h-[40px] flex items-center justify-center">
+              {/* Caption Area - Fixed Height so caption wrapping never shifts frame or image size */}
+              <div className="mt-3 px-2 h-10 flex items-center justify-center text-center">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={activeIndex}
-                    initial={{ opacity: 0, y: 5 }}
+                    initial={{ opacity: 0, y: 3 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    transition={{ duration: 0.3 }}
-                    className="font-display text-brand-navy text-center font-bold text-sm md:text-base leading-snug tracking-wide"
+                    exit={{ opacity: 0, y: -3 }}
+                    transition={{ duration: 0.25 }}
+                    className="font-display text-purple-900 font-bold text-sm md:text-base leading-snug tracking-wide line-clamp-1"
                   >
                     {images[activeIndex].caption}
                   </motion.p>
@@ -212,15 +212,15 @@ const Existence = () => {
             </div>
 
             {/* Indicator Dots under the Frame */}
-            <div className="flex gap-2.5 mt-6 relative z-20">
+            <div className="flex gap-2.5 mt-5 relative z-20">
               {images.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setActiveIndex(index)}
                   className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     activeIndex === index 
-                      ? 'w-7 bg-brand-navy shadow-sm' 
-                      : 'w-2.5 bg-brand-navy/30 hover:bg-brand-navy/50'
+                      ? 'w-7 bg-purple-900 shadow-sm' 
+                      : 'w-2.5 bg-purple-900/30 hover:bg-purple-900/50'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />

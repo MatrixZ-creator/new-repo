@@ -9,7 +9,7 @@ const products = [
     id: 2, 
     name: 'Range of Puffs', 
     desc: 'Fun, whimsical spirals of pure joy! Irresistibly crispy, perfectly twisted corn curls fully loaded with a rich, savory masala punch that explodes with mouth-watering flavor the instant it touches your tongue.',
-    img: '/puff-collect.webp',
+    img: '/puff-collect.png',
     blobClass: 'bg-red-500/20 group-hover:bg-red-500/40',
     textGradient: 'from-red-600 to-brand-orange',
     btnClass: 'border-red-500 text-red-500 hover:bg-red-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,0,127,0.4)]',
@@ -18,8 +18,8 @@ const products = [
   { 
     id: 3, 
     name: 'Range of Chips', 
-    desc: 'Paper-thin, golden-fried potato slices loaded with the bright, juicy sweetness of sun-ripened tomatoes and a secret dusting of zesty spices. Every bite gives a loud, satisfying, ultra-crispy shatter!',
-    img: '/chips-collection.webp',
+    desc: 'Golden-fried potato slices loaded with the bright, juicy sweetness of sun-ripened tomatoes and a secret dusting of zesty spices. Every bite gives a loud, satisfying, ultra-crispy shatter!',
+    img: '/chips-collection.png',
     blobClass: 'bg-brand-orange/20 group-hover:bg-brand-orange/40',
     textGradient: 'from-brand-orange to-brand-yellow',
     btnClass: 'border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white hover:shadow-[0_0_20px_rgba(255,138,0,0.4)]',
@@ -29,7 +29,7 @@ const products = [
     id: 4, 
     name: 'Range of Funnz', 
     desc: 'Playful, crunch-tastic rings of pure delight! Drenched in a sweet, sour, and fiery Indian spice blend, these crunchy rings deliver a perfect punch of flavor that makes snacking an absolute celebration.',
-    img: '/funnz-collection.webp',
+    img: '/funnz-collection.png',
     blobClass: 'bg-brand-orange/20 group-hover:bg-brand-orange/40',
     textGradient: 'from-brand-orange to-brand-yellow',
     btnClass: 'border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white hover:shadow-[0_0_20px_rgba(255,138,0,0.4)]',
@@ -39,7 +39,7 @@ const products = [
     id: 5, 
     name: 'Fun Stix', 
     desc: 'Slender, golden stix packed with a thunderous crunch! Dusted with a lip-smacking, zesty herb seasoning that keeps your fingers moving from the bag to your mouth, stick after delicious stick.',
-    img: '/product-stix/Stix.webp',
+    img: '/product-stix/Stix.png',
     blobClass: 'bg-red-500/20 group-hover:bg-red-500/40',
     textGradient: 'from-red-600 to-brand-orange',
     btnClass: 'border-red-500 text-red-500 hover:bg-red-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,0,127,0.4)]',
@@ -49,7 +49,7 @@ const products = [
   id: 6, 
     name: 'Range of Exotic Puffs', 
     desc: 'Playful, crunch-tastic rings of pure delight! Drenched in a sweet, sour, and fiery Indian spice blend, these crunchy rings deliver a perfect punch of flavor that makes snacking an absolute celebration.',
-    img: '/exotic-collection.webp',
+    img: '/exotic-collection.png',
     blobClass: 'bg-brand-orange/20 group-hover:bg-brand-orange/40',
     textGradient: 'from-brand-orange to-brand-yellow',
     btnClass: 'border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white hover:shadow-[0_0_20px_rgba(255,138,0,0.4)]',
@@ -65,7 +65,7 @@ const ProductShowcase = () => {
       <div className="w-full relative z-10">
         
         {/* Widened container to support full width, keeping safe padding for absolute arrows */}
-        <div className="relative px-6 md:px-20 lg:px-24">
+        <div className="relative px-4 sm:px-6 md:px-20 lg:px-24">
           <Swiper
             ref={swiperRef}
             modules={[Autoplay]}
@@ -77,7 +77,7 @@ const ProductShowcase = () => {
           >
             {products.map((product) => (
               <SwiperSlide key={product.id}>
-                <div className="flex flex-col md:flex-row items-center gap-6 md:gap-12 lg:gap-16 py-4 px-2 min-h-[350px]">
+                <div className="flex flex-col md:flex-row items-center gap-4 sm:gap-6 md:gap-12 lg:gap-16 py-4 px-1 sm:px-2 min-h-[300px] sm:min-h-[350px]">
                   
                   {/* Image Side */}
                   <div className="w-full md:w-1/2 relative group flex justify-center items-center">
@@ -85,16 +85,16 @@ const ProductShowcase = () => {
                       src={product.img} 
                       alt={product.name} 
                       loading="lazy"
-                      className="h-48 md:h-72 w-auto object-contain relative z-10"
+                      className="h-40 sm:h-48 md:h-72 w-auto object-contain relative z-10"
                     />
                   </div>
 
                   {/* Text Side */}
                   <div className="w-full md:w-1/2 flex flex-col justify-center text-center md:text-left">
-                    <h3 className={`text-3xl md:text-5xl font-display font-black uppercase text-transparent bg-clip-text bg-gradient-to-r ${product.textGradient} mb-3 md:mb-4`}>
+                    <h3 className={`text-2xl sm:text-3xl md:text-5xl font-display font-black uppercase text-transparent bg-clip-text bg-gradient-to-r ${product.textGradient} mb-2 sm:mb-3 md:mb-4`}>
                       {product.name}
                     </h3>
-                    <p className="text-base md:text-lg text-black font-semibold mb-4 md:mb-6 leading-relaxed max-w-xl">
+                    <p className="text-xs sm:text-base md:text-lg text-black font-semibold mb-4 md:mb-6 leading-relaxed max-w-xl">
                       {product.desc}
                     </p>
                     <div className="flex justify-center md:justify-start">

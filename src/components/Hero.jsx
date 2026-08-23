@@ -11,16 +11,29 @@ const Hero = () => {
 
   const slides = [
     {
-      src: '/herobannerHome1.webp',
+      src: '/b-1.png',
+      mobileSrc: '/b-1 m.jpg',
       alt: 'FunFlips Hero Banner 1',
     },
     {
-      src: '/herobannerHome2.webp',
+      src: '/b-2.png',
+      mobileSrc: '/b-2 m.jpg',
       alt: 'FunFlips Hero Banner 2',
     },
     {
-      src: '/herobannerHome3.webp',
+      src: '/b-3.png',
+      mobileSrc: '/b-3 m.jpg',
       alt: 'FunFlips Hero Banner 3',
+    },
+    {
+      src: '/b-4.png',
+      mobileSrc: '/b-4 m.jpg',
+      alt: 'FunFlips Hero Banner 4',
+    },
+    {
+      src: '/b-5.png',
+      mobileSrc: '/b-5 m.jpg',
+      alt: 'FunFlips Hero Banner 5',
     },
   ];
 
@@ -43,9 +56,8 @@ const Hero = () => {
           width: 28px !important;
           border-radius: 9999px !important;
         }
-      `}</style>
-
-      <div className="w-full relative overflow-hidden group shadow-lg bg-transparent min-h-[250px] md:min-h-0">
+      `}  </style>
+      <div className="w-full relative overflow-hidden group shadow-lg bg-transparent">
         
         <Swiper
           modules={[Autoplay, Pagination]}
@@ -67,10 +79,17 @@ const Hero = () => {
         >
           {slides.map((slide, index) => (
             <SwiperSlide key={index} className="w-full flex-shrink-0">
+              {slide.mobileSrc && (
+                <img
+                  src={slide.mobileSrc}
+                  alt={`${slide.alt} Mobile`}
+                  className="w-full h-auto block md:hidden object-cover"
+                />
+              )}
               <img
                 src={slide.src}
                 alt={slide.alt}
-                className="w-full h-full min-h-[250px] md:min-h-0 object-cover md:object-contain block"
+                className={`w-full h-auto ${slide.mobileSrc ? 'hidden md:block' : 'block'} object-cover`}
               />
             </SwiperSlide>
           ))}

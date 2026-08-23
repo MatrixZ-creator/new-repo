@@ -148,17 +148,23 @@ const ReelCard = ({ reel, onOpenModal }) => {
       <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 pt-16 z-20 text-white flex flex-col justify-end pointer-events-none">
         
         {/* User Profile info */}
-        <div className="flex items-center gap-2 mb-2 pointer-events-auto">
+        <a 
+          href="https://www.instagram.com/funflipsofficial/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="flex items-center gap-2 mb-2 pointer-events-auto group/user hover:opacity-90 transition-opacity"
+        >
           <div className="w-8 h-8 rounded-full border border-white/20 bg-white p-0.5 flex items-center justify-center">
             <img 
               src="/funFlip(logo).webp" 
               alt="Fun Flips Logo" 
               className="w-full h-full object-contain"
-             loading="lazy" decoding="async" />
+              loading="lazy" decoding="async" />
           </div>
-          <span className="font-bold text-xs tracking-wide text-white drop-shadow">funflips.in</span>
+          <span className="font-bold text-xs tracking-wide text-white drop-shadow group-hover/user:underline">@funflips.in</span>
           <span className="text-[10px] bg-brand-blue/80 px-2 py-0.5 rounded font-black tracking-wider uppercase border border-white/10">Follow</span>
-        </div>
+        </a>
         
         {/* Caption */}
         <p className="text-xs text-white/90 font-medium leading-relaxed line-clamp-2 mb-3 pr-8 drop-shadow">
@@ -239,10 +245,10 @@ const InstagramReels = () => {
         }
       `}</style>
 
-      <div className="w-full px-6 md:px-12 lg:px-16 xl:px-24 relative z-10">
+      <div className="w-full px-4 sm:px-6 md:px-12 lg:px-16 xl:px-24 relative z-10">
         
         {/* Title Block */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 text-center md:text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4 text-center md:text-left">
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
               <span className="p-1.5 bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-600 rounded-xl text-white inline-flex items-center justify-center shadow-md">
@@ -257,26 +263,27 @@ const InstagramReels = () => {
               </span>
             </div>
             
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-black uppercase tracking-wide text-brand-navy-dark">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-black uppercase tracking-wide text-brand-navy-dark">
               Catch the Fun on Reels
             </h2>
-            <div className="w-24 h-1.5 bg-gradient-to-r from-pink-500 to-purple-600 mt-3.5 rounded-full mx-auto md:mx-0"></div>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-pink-500 to-purple-600 mt-3 rounded-full mx-auto md:mx-0"></div>
           </div>
           
-          <p className="text-sm md:text-base font-semibold text-brand-navy/75 max-w-sm mx-auto md:mx-0 md:text-right">
-            Follow us on Instagram <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-pink-500 font-extrabold hover:underline">@funflips.in</a> for your daily dose of crunchy stories!
+          <p className="text-xs sm:text-sm md:text-base font-semibold text-brand-navy/75 max-w-sm mx-auto md:mx-0 md:text-right">
+            Follow us on Instagram <a href="https://www.instagram.com/funflipsofficial/" target="_blank" rel="noopener noreferrer" className="text-pink-500 font-extrabold hover:underline">@funflips.in</a> for your daily dose of crunchy stories!
           </p>
         </div>
 
         {/* Reels Sliding Carousel Track */}
         <Swiper
           modules={[Autoplay]}
-          spaceBetween={20}
-          slidesPerView={1.2}
+          spaceBetween={16}
+          slidesPerView={1.15}
           breakpoints={{
-            520: { slidesPerView: 2 },
-            768: { slidesPerView: 3 },
-            1024: { slidesPerView: 4 },
+            480: { slidesPerView: 1.8, spaceBetween: 16 },
+            640: { slidesPerView: 2.2, spaceBetween: 20 },
+            768: { slidesPerView: 3, spaceBetween: 20 },
+            1024: { slidesPerView: 4, spaceBetween: 20 },
           }}
           autoplay={{ delay: 5000, disableOnInteraction: false }}
           loop
@@ -298,15 +305,15 @@ const InstagramReels = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-4 md:p-8"
             onClick={() => setSelectedReel(null)}
           >
             <button 
-              className="absolute top-4 right-4 md:top-6 md:right-6 text-white hover:text-brand-yellow transition-colors bg-white/10 hover:bg-white/20 rounded-full p-2 z-10 cursor-pointer"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 md:top-6 md:right-6 text-white hover:text-brand-yellow transition-colors bg-white/10 hover:bg-white/20 rounded-full p-1.5 sm:p-2 z-10 cursor-pointer"
               onClick={() => setSelectedReel(null)}
               aria-label="Close modal"
             >
-              <X className="w-8 h-8" />
+              <X className="w-6 h-6 sm:w-8 sm:h-8" />
             </button>
 
             <motion.div
@@ -314,7 +321,7 @@ const InstagramReels = () => {
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative h-full max-h-[85vh] aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10"
+              className="relative h-full max-h-[80vh] sm:max-h-[85vh] aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
               <video
