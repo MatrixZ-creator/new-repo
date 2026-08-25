@@ -11,6 +11,11 @@ const ScrollToTop = () => {
 
   if (isHRPage) return null;
 
+  // Automatically scroll to the top of the page on route change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   useEffect(() => {
     const toggleVisibility = () => {
       if (window.scrollY > 300) {

@@ -58,22 +58,10 @@ const Existence = () => {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-brand-beige border-t border-brand-beige-dark min-h-[500px] flex flex-col md:flex-row">
-      
-      {/* Desktop Left Slanted Purple Background */}
-      <div 
-        className="absolute inset-y-0 left-0 w-[55%] bg-purple-900 z-0 hidden md:block" 
-        style={{ clipPath: 'polygon(0 0, 100% 0, 85% 100%, 0 100%)' }}
-      />
+    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#1b0833] via-[#2D0B5A] to-[#210747] text-white min-h-[500px] flex flex-col md:flex-row shadow-xl">
       
       {/* Decorative Golden/Orange Accent Lines for Desktop */}
       <div className="absolute inset-0 pointer-events-none hidden md:block z-0 overflow-hidden">
-        {/* Slanted gold line following the purple split */}
-        <div 
-          className="absolute top-0 bottom-0 left-[55.2%] w-[4px] bg-gradient-to-b from-brand-yellow via-brand-orange to-transparent opacity-40"
-          style={{ transform: 'skewX(-9.5deg)', transformOrigin: 'top' }}
-        />
-        
         {/* Right corner aesthetic gold border frame */}
         <div 
           className="absolute top-[8%] right-[4%] bottom-[8%] w-[25%] border-r-2 border-y-2 border-brand-yellow/30 rounded-[32px]"
@@ -90,19 +78,13 @@ const Existence = () => {
         {/* Left Side: Purple text container */}
         <div className="relative w-full md:w-[50%] text-white px-4 sm:px-6 pt-8 pb-10 md:pt-12 md:pb-12 md:pl-12 lg:pl-20 md:pr-8 flex flex-col justify-center">
           
-          {/* Mobile Slanted Purple Background */}
-          <div 
-            className="absolute inset-0 bg-purple-900 md:hidden" 
-            style={{ clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0 100%)', zIndex: -1 }}
-          />
-          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-display font-black uppercase leading-tight mb-5 md:mb-6 tracking-wide">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-display font-black uppercase leading-tight mb-5 md:mb-6 tracking-wide text-white">
               Fun FLIPS IS THE PIONEERS OF PUFFS IN INDIA, WITH A LEGACY OF MORE THAN <span className="text-brand-yellow">35 YEARS</span>
             </h2>
           </motion.div>
@@ -137,14 +119,14 @@ const Existence = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="w-full max-w-xl z-20"
           >
-            <div className="bg-brand-yellow text-purple-950 font-sans font-extrabold text-xs sm:text-sm md:text-base px-5 sm:px-6 py-4 rounded-2xl shadow-lg border-l-6 border-brand-orange transform hover:scale-[1.01] transform-gpu transition-transform duration-300 leading-relaxed">
+            <div className="bg-brand-yellow text-[#1b0833] font-sans font-extrabold text-xs sm:text-sm md:text-base px-5 sm:px-6 py-4 rounded-2xl shadow-lg border-l-6 border-brand-orange transform hover:scale-[1.01] transform-gpu transition-transform duration-300 leading-relaxed">
               For more than <span className="text-brand-orange font-black">35 Years</span>, Fun Flips have been adding Fun in our Customer's Life and they gladly share their love towards Fun Flips
             </div>
           </motion.div>
 
         </div>
 
-        {/* Right Side: Cream background with photo frame and image slider */}
+        {/* Right Side: Photo frame and image slider */}
         <div className="w-full md:w-[50%] bg-transparent px-4 sm:px-6 py-8 md:py-12 md:pr-12 lg:pr-20 md:pl-8 flex items-center justify-center relative">
           
           <motion.div
@@ -157,7 +139,7 @@ const Existence = () => {
             onMouseLeave={() => setIsHovered(false)}
           >
             {/* The Polaroid / Frame Container with Fixed Dimensions */}
-            <div className="relative w-full bg-white p-3 pb-4 rounded-3xl shadow-[0_20px_45px_rgba(0,0,0,0.12)] border border-brand-beige-dark/80 flex flex-col items-center">
+            <div className="relative w-full bg-white p-3 pb-4 rounded-3xl shadow-[0_20px_45px_rgba(0,0,0,0.3)] border border-white/20 flex flex-col items-center">
               
               {/* Image Box - Increased Height so photo displays full height */}
               <div className="relative w-full h-[360px] sm:h-[420px] md:h-[460px] rounded-2xl overflow-hidden bg-brand-beige-dark flex items-center justify-center flex-shrink-0">
@@ -177,7 +159,7 @@ const Existence = () => {
                 {/* Left Arrow */}
                 <button
                   onClick={handlePrev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-purple-900 hover:text-white text-purple-900 flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-[#2D0B5A] hover:text-white text-[#2D0B5A] flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
@@ -186,7 +168,7 @@ const Existence = () => {
                 {/* Right Arrow */}
                 <button
                   onClick={handleNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-purple-900 hover:text-white text-purple-900 flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-[#2D0B5A] hover:text-white text-[#2D0B5A] flex items-center justify-center shadow-md transition-all duration-300 z-30 cursor-pointer active:scale-90 opacity-0 group-hover:opacity-100 md:opacity-100"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-5 h-5 stroke-[2.5]" />
@@ -202,7 +184,7 @@ const Existence = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -3 }}
                     transition={{ duration: 0.25 }}
-                    className="font-display text-purple-900 font-bold text-sm md:text-base leading-snug tracking-wide line-clamp-1"
+                    className="font-display text-[#2D0B5A] font-bold text-sm md:text-base leading-snug tracking-wide line-clamp-1"
                   >
                     {images[activeIndex].caption}
                   </motion.p>
@@ -219,8 +201,8 @@ const Existence = () => {
                   onClick={() => setActiveIndex(index)}
                   className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     activeIndex === index 
-                      ? 'w-7 bg-purple-900 shadow-sm' 
-                      : 'w-2.5 bg-purple-900/30 hover:bg-purple-900/50'
+                      ? 'w-7 bg-brand-yellow shadow-sm' 
+                      : 'w-2.5 bg-white/40 hover:bg-white/70'
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />

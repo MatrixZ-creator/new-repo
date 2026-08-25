@@ -3,7 +3,7 @@ import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 
 const products = [
-  { id: 1, name: "Cheezy Pizza", img: "/product-exotic/Cheeesy.png" },
+  { id: 1, name: "Cheesy Pizza", img: "/product-exotic/Cheeesy.png" },
   { id: 2, name: "Hot n Saucy",  img: "/product-exotic/Hot n Saucy.png" },
   { id: 3, name: "Ghost Puffs", img: "/product-exotic/puff_Ghost.png" },
   { id: 4, name: "Khatta Meetha",  img: "/product-puffs/Khatta Meetha.png" },

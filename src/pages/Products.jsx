@@ -213,7 +213,7 @@ const productsCatalog = {
   'exotic-puffs': [
     {
       id: 'ep1',
-      name: 'Cheezy Pizza',
+      name: 'Cheesy Pizza',
       desc: 'Light, crispy puffs loaded with rich cheese flavour and classic pizza seasoning for a deliciously savoury bite. Every munch delivers a perfect balance of cheesy goodness and herby zest.',
       img: '/product-exotic/Cheeesy.png',
       tag: 'Cheesy 🧀',
@@ -225,7 +225,7 @@ const productsCatalog = {
     {
       id: 'ep2',
       name: 'Hot n Saucy',
-      desc: 'Crunchypuffs coated with a bold, saucy seasoning that delivers a fiery kick in every bite. Rich, tangy, and made for spice lovers',
+      desc: 'Crunchy puffs coated with a bold, saucy seasoning that delivers a fiery kick in every bite. Rich, tangy, and made for spice lovers',
       img: '/product-exotic/Hot n Saucy.png',
       tag: 'Fiery ⚡',
       price: 'Available in Rs 10/- & Rs 50/- Pack',

@@ -72,7 +72,7 @@ const milestones = [
   {
     years: "2021",
     description: "Launched most loved flavour Mocktail.",
-    image:'Rings Pack Rs. 5 (Mocktail).png',
+    image: '/Mocktail Rs 50 (Front).png',
     blobClass: 'bg-pink-500/20 group-hover/roadmap:bg-pink-500/40',
     textGradient: 'from-pink-600 to-red-500',
     iconColor: 'text-pink-600',

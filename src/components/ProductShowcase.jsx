@@ -46,9 +46,9 @@ const products = [
     link: '/products/six'
   },
   {
-  id: 6, 
+    id: 6, 
     name: 'Range of Exotic Puffs', 
-    desc: 'Playful, crunch-tastic rings of pure delight! Drenched in a sweet, sour, and fiery Indian spice blend, these crunchy rings deliver a perfect punch of flavor that makes snacking an absolute celebration.',
+    desc: 'Uniquely crafted premium corn puffs, baked to perfection and loaded with gourmet international flavors! From Cheesy Pizza to fiery Hot n Saucy & Ghost Puffs, every crunch delivers an adventurous snacking sensation.',
     img: '/exotic-collection.png',
     blobClass: 'bg-brand-orange/20 group-hover:bg-brand-orange/40',
     textGradient: 'from-brand-orange to-brand-yellow',
